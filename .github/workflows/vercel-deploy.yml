@@ -82,7 +82,6 @@ jobs:
       # Comment on PR with preview URL
       - name: Comment preview URL on PR
         if: ${{ github.event_name == 'pull_request' && secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
-        if: github.event_name == 'pull_request'
         uses: actions/github-script@v7
         with:
           script: |
