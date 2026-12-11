@@ -28,6 +28,7 @@ permissions:
 jobs:
   deploy:
     name: Deploy (${{ github.event_name == 'push' && 'Production' || 'Preview' }})
+    if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -82,3 +83,13 @@ jobs:
               repo: context.repo.repo,
               body: `🚀 **Vercel Preview Deployment**\n\nURL: ${{ steps.deploy.outputs.deployment_url }}\n\nAPI routes are live and fully functional in this preview.`
             })
+
+  deployment-not-configured:
+    name: Vercel deployment not configured
+    if: ${{ secrets.VERCEL_TOKEN == '' || secrets.VERCEL_ORG_ID == '' || secrets.VERCEL_PROJECT_ID == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain skipped deployment
+        run: |
+          echo "::warning::Vercel deployment skipped because VERCEL_TOKEN, VERCEL_ORG_ID, or VERCEL_PROJECT_ID is not configured. CI build remains the validation gate; no preview or production deployment is claimed."
+          echo "Vercel deployment was not attempted. Configure all three repository secrets to enable it." >> "$GITHUB_STEP_SUMMARY"
