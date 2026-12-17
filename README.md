@@ -1,8 +1,10 @@
 # JGA Enterprise OS - Production BRICS Architecture
 
-A complete, production-ready enterprise operating system built on the **Modular BRICS** (BoundedlyResilient Integrity-layered Coordinated Services) architecture with 8 core system laws, cosmic-burst-hardened stitch brick integrity, and full Kubernetes orchestration.
+A Next.js/TypeScript **prototype** of a modular enterprise platform built on the **Modular BRICS** (Boundedly Resilient Integrity-layered Coordinated Services) design: API handlers, an orchestrator, signed checkpoints with corruption detection and restore, replicas, and an owners room.
 
-**Status:** 🟢 **PRODUCTION READY** | Tests: 6/6 PASSING | Code: 8,200+ lines | Docs: 10 guides
+**Status: prototype, not deployed.** `npx vitest run` → **96 passed, 22 skipped** (12 test files; 2026-12-17, Node 22). Run all tests with `npm run test:run`.
+
+> **Scope and limits.** Nothing here has been deployed or verified at production scale. "Raft" replication calls an external Raft service only if one is configured; otherwise it falls back to local in-process replicas. The Kubernetes manifests in `k8s/` and the Dockerfile are untested templates. Revenue, launch-date and load figures in the linked planning docs are projections, not measurements.
 
 ---
 
@@ -160,13 +162,13 @@ npm run type-check      # TypeScript strict check
 
 ### What Is JGA Enterprise OS?
 
-An enterprise-grade modular operating system for global contractor management with:
+A prototype modular platform for global contractor management with:
 
 - **7 Distributed Layers** (Public, System B, Spine, State BRICs, Owners Room, Overseer, Compliance)
 - **8 Core System Laws** (enforced at network, schema, code, and audit tiers)
 - **Zero-Trust Architecture** (deny-by-default inter-BRIC communication)
-- **Auto-Healing Consensus** (3-node Raft with stitch brick corruption detection)
-- **Production Kubernetes** (StatefulSet + Deployments + Ingress + HPA)
+- **Checkpoint corruption detection and restore** (signed checkpoints; 3-node Raft only with an external Raft service, local fallback otherwise)
+- **Kubernetes manifests (untested templates)** (StatefulSet + Deployments + Ingress + HPA)
 - **Enterprise Compliance** (NIST AI RMF, OWASP LLM Top 10, per-state isolation)
 
 ### 8 System Laws (Code-Enforced)
@@ -193,14 +195,14 @@ An enterprise-grade modular operating system for global contractor management wi
 
 ```bash
 # Clone repository
-git clone https://github.com/jgaos2026/jga-os.git
-cd jga-os
+git clone https://github.com/jgaos2026-gif/Sovereign-Stitch-JGA.git
+cd Sovereign-Stitch-JGA
 
 # Install dependencies
 npm install --legacy-peer-deps
 
-# Run all tests (should see 6/6 PASSING)
-npm run test:demo
+# Run the full test suite (96 passed, 22 skipped as of 2026-12-17)
+npm run test:run
 ```
 
 ### Verify System Works (Pick One)
@@ -208,7 +210,7 @@ npm run test:demo
 **Demo Only (15 minutes):**
 ```bash
 npm run test:demo
-# Output: ✅ DEMO.1-6 all PASSING
+# Runs the 6 corruption-detection/heal demo scenarios
 ```
 
 **Full Validation (45 minutes):**
@@ -233,16 +235,16 @@ npm run go-live           # Final orchestration
 
 | Command | Purpose | Expected Result |
 |---------|---------|-----------------|
-| `npm run test:demo` | Corruption detection & healing (6 scenarios) | ✅ 6/6 PASSING |
-| `npm run test:all` | Full test suite | ✅ All passing |
+| `npm run test:demo` | Corruption detection & healing (6 scenarios) | 6 demo scenarios |
+| `npm run test:all` | Full test suite | 96 passed, 22 skipped |
 | `npm run security-audit` | 5-phase security validation | ✅ No blockers |
-| `npm run load-test` | 1k contractors, 100 concurrent leads | ✅ P99 < 500ms |
+| `npm run load-test` | 1k contractors, 100 concurrent leads | target P99 < 500ms (not independently verified) |
 | `npm run launch` | Pre-flight checks | ✅ All clear |
 | `npm run go-live` | Final orchestration | ✅ Ready to deploy |
 
 ---
 
-## 📊 Demo Test Suite (6 Passing Scenarios)
+## 📊 Demo Test Suite (6 Scenarios)
 
 The `npm run test:demo` command verifies all 8 system laws:
 
@@ -293,7 +295,7 @@ jga-os/
 │   ├── state-bric-template/        # Per-state isolation (CA, TX)
 │   ├── owners-room/                # MFA + dual-auth
 │   ├── demo/
-│   │   └── corrupt-heal.test.ts    # ✅ 6/6 PASSING test suite
+│   │   └── corrupt-heal.test.ts    # 6-scenario corrupt/heal demo suite
 │   └── ARCH.md                     # 2,000+ line architecture spec
 │
 ├── lib/sovereignStitch/
@@ -401,7 +403,7 @@ All 7 layers implemented and tested. See [brics/ARCH.md](./brics/ARCH.md) for co
 npm install --legacy-peer-deps
 npm run test:demo
 ```
-✅ See 6/6 tests PASSING
+Runs the 6 demo scenarios
 
 ### Path B: Validation (45 min)
 ```bash
@@ -412,7 +414,7 @@ npm run load-test
 ```
 ✅ Proof of integrity + performance + security
 
-### Path C: Production (16 hours)
+### Path C: Deployment (planned, not yet done)
 See [QUICK_START.md](./QUICK_START.md):
 - Day 1: AWS setup (8 hours)
 - Day 2: Kubernetes deployment (8 hours)
@@ -424,7 +426,7 @@ Then execute [LAUNCH_CHECKLIST.md](./LAUNCH_CHECKLIST.md) for 38-day countdown t
 ## 📞 By Role
 
 - **Executive:** Read [EXECUTIVE_SUMMARY.md](./EXECUTIVE_SUMMARY.md) (15 min)
-  - $470K investment, $150M revenue potential, 319x ROI
+  - Business case and projections (not validated)
   
 - **Infrastructure:** Read [QUICK_START.md](./QUICK_START.md) (30 min)
   - 16-hour step-by-step AWS + Kubernetes deployment
@@ -441,23 +443,23 @@ Then execute [LAUNCH_CHECKLIST.md](./LAUNCH_CHECKLIST.md) for 38-day countdown t
 
 | Category | Status | Verified |
 |----------|--------|----------|
-| Code Implementation | ✅ 100% Complete | ✅ 6/6 tests passing |
+| Code Implementation | Prototype | 96 passed, 22 skipped (vitest) |
 | Architecture (8 Laws) | ✅ All enforced | ✅ Tested |
-| Testing | ✅ Suite ready | ✅ 6/6 PASSING |
+| Testing | 12 test files | 96 passed, 22 skipped |
 | Documentation | ✅ 10 guides | ✅ 30,000+ words |
-| Infrastructure | ✅ K8s ready | ⏳ Not yet deployed |
-| **Overall Status** | **🟢 PRODUCTION READY** | ✅ Ready for deployment |
+| Infrastructure | K8s/Docker templates | ⏳ Untested, not deployed |
+| **Overall Status** | **Prototype** | Not deployed |
 
 ---
 
 ## 🚀 Next Steps
 
-1. ✅ **Verify it works:** `npm run test:demo` (should see 6/6 PASSING)
+1. ✅ **Verify it works:** `npm run test:run` (96 passed, 22 skipped)
 2. 🔍 **Review architecture:** Read [brics/ARCH.md](./brics/ARCH.md) (2,000+ lines)
 3. 💼 **Executive approval:** See [EXECUTIVE_SUMMARY.md](./EXECUTIVE_SUMMARY.md)
 4. 🏗️ **Infrastructure:** Follow [QUICK_START.md](./QUICK_START.md) (16 hours)
 5. 📅 **Countdown:** Execute [LAUNCH_CHECKLIST.md](./LAUNCH_CHECKLIST.md) (38 days)
-6. 🚀 **April 27:** Go live
+6. 🚀 Go live (no date set; the April 27, 2026 target in older docs has passed)
 
 ---
 
@@ -473,4 +475,4 @@ This is a closed-source enterprise project. For team contributions, follow chang
 
 ---
 
-**Version:** 1.0.0 | **Updated:** March 20, 2026 | **Status:** 🟢 Production Ready | **Launch:** April 27, 2026
+**Version:** 1.0.0 | **Updated:** March 20, 2026 | **Status:** Prototype (README revised 2026-12-17)
