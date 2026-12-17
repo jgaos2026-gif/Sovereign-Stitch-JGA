@@ -384,15 +384,15 @@ All 7 layers implemented and tested. See [brics/ARCH.md](./brics/ARCH.md) for co
 
 ---
 
-## 📈 Performance Targets (All Verified)
+## Performance targets (not verified)
 
 | Metric | Target | Status |
 |--------|--------|--------|
-| Lead Capture Latency (P99) | < 500ms | ✅ Verified |
-| Data Corruption Detection | < 1ms | ✅ Verified |
-| Healing Time | < 5 seconds | ✅ Verified |
-| System Law Enforcement | 100% of calls | ✅ Verified |
-| Concurrent Contractors | 5,000+ | ✅ Load test ready |
+| Lead Capture Latency (P99) | < 500 ms | Target; no reproducible measurement recorded |
+| Data Corruption Detection | < 1 ms | Target; no production measurement recorded |
+| Healing Time | < 5 seconds | Target; no production measurement recorded |
+| System Law Enforcement | Coverage across all calls | Not established; test coverage is incomplete |
+| Concurrent Contractors | 5,000+ | Planning target; no load-test result recorded |
 
 ---
 
