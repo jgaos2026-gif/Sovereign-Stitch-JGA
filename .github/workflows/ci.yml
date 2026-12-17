@@ -5,9 +5,6 @@ on:
     branches: [master, main, develop]
   pull_request:
     branches: [master, main, develop]
-    branches: [main, master, develop]
-  pull_request:
-    branches: [main, master, develop]
 
 permissions:
   contents: read
@@ -113,6 +110,11 @@ jobs:
 
       - name: Build application
         run: npm run build
+        env:
+          # Placeholders so route modules can initialise at build time; no real secrets.
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+          SUPABASE_SERVICE_ROLE_KEY: ci-placeholder
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4

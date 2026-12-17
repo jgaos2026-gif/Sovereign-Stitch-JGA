@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   typescript: {
-    tsconfigPath: './tsconfig.json',
+    tsconfigPath: './tsconfig.build.json',
   },
   eslint: {
     dirs: ['app', 'components', 'lib', 'tests'],

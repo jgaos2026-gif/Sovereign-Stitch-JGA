@@ -35,7 +35,7 @@ function getStripeClient(): Stripe {
   }
 
   stripeClient = new Stripe(secretKey, {
-    apiVersion: '2023-10-16',
+    apiVersion: '2023-10-16' as Stripe.LatestApiVersion,
   });
 
   return stripeClient;
@@ -89,7 +89,7 @@ export async function createStripePaymentLink(
       metadata,
     },
     metadata,
-    customer_email: input.customerEmail,
+    // Payment Links do not accept customer_email (Checkout Sessions only).
   });
 
   return {
