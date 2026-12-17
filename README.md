@@ -1,4 +1,4 @@
-# JGA Enterprise OS - Production BRICS Architecture
+# JGA Enterprise OS - BRICS Architecture (Prototype)
 
 A Next.js/TypeScript **prototype** of a modular enterprise platform built on the **Modular BRICS** (Boundedly Resilient Integrity-layered Coordinated Services) design: API handlers, an orchestrator, signed checkpoints with corruption detection and restore, replicas, and an owners room.
 
