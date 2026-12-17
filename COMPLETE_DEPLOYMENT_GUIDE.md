@@ -61,7 +61,7 @@ git config --global --list
 ### Step 1.4: Initialize Git Repository (Automated)
 
 ```powershell
-cd "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+cd "%USERPROFILE%\OneDrive\Documents 1\jga_copilot_pack"
 
 # Initialize git
 git init
@@ -251,7 +251,7 @@ kubectl top pods -n jga-os
 ### Step 4.2: Run Pre-Launch Tests
 
 ```powershell
-cd "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+cd "%USERPROFILE%\OneDrive\Documents 1\jga_copilot_pack"
 
 # Demo test (verify integrity)
 npm run test:demo
@@ -299,7 +299,7 @@ git config --global user.name "JGA Enterprise Team"
 git config --global user.email "devops@jga-os.example.com"
 
 # 3. Navigate to project
-cd "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+cd "%USERPROFILE%\OneDrive\Documents 1\jga_copilot_pack"
 
 # 4. Initialize and push
 git init
@@ -390,7 +390,7 @@ kubectl get pods -n jga-os -w
 2. Run this PowerShell:
    ```powershell
    git config --global user.name "Team"; git config --global user.email "email@example.com"
-   cd "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+   cd "%USERPROFILE%\OneDrive\Documents 1\jga_copilot_pack"
    git init; git add .; git commit -m "Initial"; git branch -M main
    git remote add origin https://github.com/jgaos2026/jga-os.git
    git push -u origin main

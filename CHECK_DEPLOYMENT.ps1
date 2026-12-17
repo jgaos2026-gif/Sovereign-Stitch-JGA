@@ -8,7 +8,7 @@ Write-Host "║                      🟢 READY TO DEPLOY                       
 Write-Host "╚════════════════════════════════════════════════════════════════╝" -ForegroundColor Cyan
 Write-Host ""
 
-$projectPath = "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack" 
+$projectPath = "$env:USERPROFILE\OneDrive\Documents 1\jga_copilot_pack" 
 Set-Location $projectPath
 # Check project
 Write-Host "DEPLOYMENT STATUS:" -ForegroundColor Cyan

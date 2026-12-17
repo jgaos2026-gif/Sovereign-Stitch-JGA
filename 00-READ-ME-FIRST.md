@@ -72,7 +72,7 @@ You have:
 
 Run this right now to verify:
 ```bash
-cd "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+cd "%USERPROFILE%\OneDrive\Documents 1\jga_copilot_pack"
 npm run test:demo
 ```
 
