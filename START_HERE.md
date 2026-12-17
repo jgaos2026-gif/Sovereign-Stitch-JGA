@@ -194,7 +194,7 @@ npm run load-test
 
 **ALL must be true before April 27:**
 
-- [ ] Security audit: ✅ PASSED (0 critical findings)
+- [ ] Security audit: not completed or independently assessed
 - [ ] Load test: ✅ PASSED (P99 < 500ms, error rate < 1%)
 - [ ] Demo tests: ✅ 6/6 PASSING
 - [ ] Kubernetes: ✅ All 9 pods healthy
@@ -254,7 +254,7 @@ Everything you need is in this folder:
 **A:** ~$470K year 1 (AWS + team + security), 319x ROI first year
 
 ### Q: Is it production-ready?
-**A:** ✅ Yes. All tests passing, infrastructure complete, documentation ready
+**A:** No production-readiness assessment or deployment validation is recorded. Treat this as a prototype until security review, integration testing, load testing, operational readiness, and deployment-specific checks are completed.
 
 ### Q: What if there are issues?
 **A:** All issues documented in incident runbooks. Auto-healing verified.
@@ -287,14 +287,13 @@ Everything you need is in this folder:
 
 You have **everything** you need to launch a world-class multi-state contractor platform:
 
-- ✅ Battle-tested code
-- ✅ Complete infrastructure
-- ✅ Comprehensive documentation
-- ✅ 38 days to deploy
+- Prototype code with selected local tests
+- Deployment templates and planning documentation; infrastructure is not deployed
+- Historical launch dates are no longer current
 
-**The work is done. Now it's just execution.**
+**Work remains before this system can be considered production-ready.**
 
-**Let's get this online.**
+**Validate against a defined deployment and threat model before release.**
 
 ---
 
