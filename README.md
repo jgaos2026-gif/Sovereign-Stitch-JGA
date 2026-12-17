@@ -1,5 +1,7 @@
 # JGA Enterprise OS - BRICS Architecture (Prototype)
 
+> Part of **Jay's Graphic Arts**: this is the Jay's Graphic Arts copilot. Related: [Jays-Graphic-Arts](https://github.com/jgaos2026-gif/Jays-Graphic-Arts) · [jays-graphic-arts-store](https://github.com/jgaos2026-gif/jays-graphic-arts-store).
+
 A Next.js/TypeScript **prototype** of a modular enterprise platform built on the **Modular BRICS** (Boundedly Resilient Integrity-layered Coordinated Services) design: API handlers, an orchestrator, signed checkpoints with corruption detection and restore, replicas, and an owners room.
 
 **Status: prototype, not deployed.** `npx vitest run` → **96 passed, 22 skipped** (12 test files; 2026-12-17, Node 22). Run all tests with `npm run test:run`.
