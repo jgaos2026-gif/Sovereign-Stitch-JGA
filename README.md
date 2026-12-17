@@ -1,5 +1,3 @@
-> **Superseded by [Sovereign-Stitch-JGA](https://github.com/jgaos2026-gif/Sovereign-Stitch-JGA).** This older copy is kept for history and is planned for archiving.
-
 # JGA Enterprise OS - BRICS Architecture (Prototype)
 
 A Next.js/TypeScript **prototype** of a modular enterprise platform built on the **Modular BRICS** (Boundedly Resilient Integrity-layered Coordinated Services) design: API handlers, an orchestrator, signed checkpoints with corruption detection and restore, replicas, and an owners room.
