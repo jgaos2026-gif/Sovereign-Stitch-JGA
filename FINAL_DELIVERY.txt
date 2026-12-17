@@ -87,7 +87,7 @@ STEP 2: PUSH TO GITHUB (after Git is installed)
 
 Run this in PowerShell:
 
-cd "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+cd "%USERPROFILE%\OneDrive\Documents 1\jga_copilot_pack"
 
 git config --global user.name "JGA Enterprise"
 git config --global user.email "devops@jga-os.example.com"

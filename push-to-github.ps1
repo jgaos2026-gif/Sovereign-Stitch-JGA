@@ -11,7 +11,7 @@ Write-Host "╚═════════════════════�
 Write-Host ""
 
 # Configuration
-$PROJECT_PATH = "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+$PROJECT_PATH = "$env:USERPROFILE\OneDrive\Documents 1\jga_copilot_pack"
 $GITHUB_USERNAME = "jgaos2026"
 $GITHUB_REPO = "jga-os"
 $GIT_REPO_URL = "https://github.com/$GITHUB_USERNAME/$GITHUB_REPO.git"

@@ -42,7 +42,7 @@ git config --global --list
 ## Step 3: Navigate to Your Project
 
 ```powershell
-cd "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+cd "%USERPROFILE%\OneDrive\Documents 1\jga_copilot_pack"
 ```
 
 ---
@@ -186,7 +186,7 @@ git push -u origin main
 
 ```powershell
 # 1. Navigate to project
-cd "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+cd "%USERPROFILE%\OneDrive\Documents 1\jga_copilot_pack"
 
 # 2. Initialize/verify git
 git status

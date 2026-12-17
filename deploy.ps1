@@ -23,7 +23,7 @@ $WarningColor = "Yellow"
 
 # Step 1: Verify prerequisites
 Write-Host "STEP 1: Verifying Prerequisites..." -ForegroundColor $InfoColor
-$projectPath = "C:\Users\jaysgraphicarts.org\OneDrive\Documents 1\jga_copilot_pack"
+$projectPath = "$env:USERPROFILE\OneDrive\Documents 1\jga_copilot_pack"
 
 if (-not (Test-Path $projectPath)) {
     Write-Host "ERROR: Project path not found: $projectPath" -ForegroundColor $ErrorColor
